@@ -1,0 +1,90 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Нисходящее тестирование - Лабораторная работа №6";
+}
+
+<div class="container">
+    <h1>Лабораторная работа №6: Нисходящее тестирование</h1>
+    
+    <form method="post" class="my-4">
+        <button type="submit" class="btn btn-primary">Выполнить нисходящее тестирование</button>
+    </form>
+
+    @if (Model.ViewModel.TestResults.Any())
+    {
+        @foreach (var testResult in Model.ViewModel.TestResults)
+        {
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5>@testResult.TestName</h5>
+                    @{
+                        var testCase = Model.TestCases.FirstOrDefault(t => t.TestName == testResult.TestName);
+                        if (testCase != null)
+                        {
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <strong>Входные данные:</strong><br>
+                                    Массив: [@string.Join(", ", testCase.Array)]<br>
+                                    Значение C: @testCase.C
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Этап тестирования</th>
+                                    <th>Ожидаемые результаты</th>
+                                    <th>Фактические результаты</th>
+                                    <th>Статус</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="@(testResult.Stage1.TestPassed ? "table-success" : "table-warning")">
+                                    <td>@testResult.Stage1.StageName</td>
+                                    <td>@string.Join(" | ", testResult.Stage1.ExpectedResults)</td>
+                                    <td>@string.Join(" | ", testResult.Stage1.ActualResults)</td>
+                                    <td>@(testResult.Stage1.TestPassed ? "✓ Пройден" : "✗ Заглушки")</td>
+                                    <td>@testResult.Stage1.Description</td>
+                                </tr>
+                                <tr class="@(testResult.Stage2.TestPassed ? "table-success" : "table-warning")">
+                                    <td>@testResult.Stage2.StageName</td>
+                                    <td>@string.Join(" | ", testResult.Stage2.ExpectedResults)</td>
+                                    <td>@string.Join(" | ", testResult.Stage2.ActualResults)</td>
+                                    <td>@(testResult.Stage2.TestPassed ? "✓ Пройден" : "✗ Частично")</td>
+                                    <td>@testResult.Stage2.Description</td>
+                                </tr>
+                                <tr class="@(testResult.Stage3.TestPassed ? "table-success" : "table-warning")">
+                                    <td>@testResult.Stage3.StageName</td>
+                                    <td>@string.Join(" | ", testResult.Stage3.ExpectedResults)</td>
+                                    <td>@string.Join(" | ", testResult.Stage3.ActualResults)</td>
+                                    <td>@(testResult.Stage3.TestPassed ? "✓ Пройден" : "✗ Частично")</td>
+                                    <td>@testResult.Stage3.Description</td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td>@testResult.Stage4.StageName</td>
+                                    <td>@string.Join(" | ", testResult.Stage4.ExpectedResults)</td>
+                                    <td>@string.Join(" | ", testResult.Stage4.ActualResults)</td>
+                                    <td>✓ Пройден (эталон)</td>
+                                    <td>@testResult.Stage4.Description</td>
+                                </tr>
+                                <tr class="@(testResult.FinalComparison.TestPassed ? "table-success" : "table-danger")">
+                                    <td><strong>@testResult.FinalComparison.StageName</strong></td>
+                                    <td><strong>@string.Join(" | ", testResult.FinalComparison.ExpectedResults)</strong></td>
+                                    <td><strong>@string.Join(" | ", testResult.FinalComparison.ActualResults)</strong></td>
+                                    <td><strong>@(testResult.FinalComparison.TestPassed ? "✓ СООТВЕТСТВУЕТ" : "✗ НЕ СООТВЕТСТВУЕТ")</strong></td>
+                                    <td>@testResult.FinalComparison.Description</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
